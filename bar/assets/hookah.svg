@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="120" viewBox="0 0 150 120" fill="none" stroke="#945522" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <defs><path id="shine" fill="#945522" stroke="none" d="M0 -12Q1 -1 8 0Q1 1 0 12Q-1 1 -8 0Q-1 -1 0 -12Z"/></defs>
+  <path d="M30 111h91" opacity=".4"/>
+  <path d="M63 64c-5-11-17-17-27-12-10 5-10 21-2 29 10 10 28 7 45 15 17 8 38 6 43-7 4-9-3-17-12-23" stroke-width="4.2"/>
+  <path d="M63 64c-5-11-17-17-27-12-10 5-10 21-2 29 10 10 28 7 45 15 17 8 38 6 43-7 4-9-3-17-12-23" stroke="#efbd7b" stroke-width="1.35"/>
+  <path d="m107 69-8-22 5-2 10 20-7 4Z" fill="#ad3e37"/><path d="m101.5 46-3-6m7 23 5-3"/>
+  <path d="M57 105Q52 103 52 96c0-11 13-14 13-25h11c0 11 13 14 13 25q0 7-5 9Z" fill="#fff8e6"/>
+  <path d="M57 92q7-6 15-2t12-1q6 9-2 13H59q-6-3-2-10Z" fill="#b94037" stroke="none"/>
+  <path d="M61 91q-3 4-1 7" stroke="#ffe8bc"/>
+  <path d="M58 105h25m-21-35h17v4H62zM62 56h17v12H62z" fill="#efb86e"/>
+  <path d="M65 60h11M66 64h9M62 61l-6-5-3 4 9 7M79 60l5-4 3 4-8 6" fill="#fff2da"/>
+  <path d="M68 33h5v23h-5z" fill="#edb66c"/>
+  <path d="M70.5 39c-4 0-5 4-5 6s1 6 5 6 5-4 5-6-1-6-5-6Z" fill="#b94037"/>
+  <path d="M49 29h43l-6 5H55Z" fill="#f8d59c"/>
+  <path d="M60 13h21q0 6-7 10v6h-7v-6q-7-4-7-10Z" fill="#b94037"/>
+  <path d="M62 17h17" stroke="#ffe7bc"/>
+  <use href="#shine" transform="translate(37 30) scale(.8)"/><use href="#shine" transform="translate(101 16) scale(.47)"/>
+  <use href="#shine" transform="translate(119 42) scale(.72)"/><use href="#shine" transform="translate(31 97) scale(.41)"/>
+</svg>
