@@ -169,6 +169,23 @@
     .alt { margin-top: 18px; }
     .alt a { color: var(--font); font-weight: 680; }
 
+    /* Secondary link to the bar's website */
+    .web-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      max-width: 100%; min-height: 46px; padding: 10px 20px;
+      border-radius: 999px; border: 1px solid rgba(65, 35, 63, .24);
+      color: var(--font); background: rgba(255,255,255,.42);
+      font-size: 15px; font-weight: 700; line-height: 1.45;
+      text-decoration: none; transition: background .2s ease, transform .12s ease;
+    }
+    .web-link svg { flex: none; }
+    .web-link:hover { transform: translateY(-1px); background: rgba(255,255,255,.7); }
+    .web-link:focus-visible { outline: 2px solid #66306d; outline-offset: 3px; }
+    @media (max-height: 660px) {
+      body { height: auto; min-height: 100%; padding-top: 74px; }
+      .lang-list { max-height: calc(100vh - 84px); overflow-y: auto; }
+    }
+
     /* Responsive Styles */
     @media (max-width: 480px) {
       .lang { top: 12px; right: 12px; gap: 6px; }
@@ -225,6 +242,12 @@
       <span aria-hidden="true">→</span>
     </a>
     <p class="alt"><span id="plainLabel">Prefer a plain link?</span> <a href="https://instagram.com/daddyj_anam" target="_blank" rel="noopener noreferrer">@daddyj_anam</a></p>
+    <a id="webLink" class="web-link" href="/bar/">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/>
+      </svg>
+      <span id="webLabel">Daddy J website</span>
+    </a>
     <p id="vh" class="visually-hidden">External link opens in a new tab.</p>
   </main>
 
@@ -234,6 +257,7 @@
 
     const I18N = {
       en: {
+        website: "Daddy J website",
         title: "Daddy J Bar – Find us on Instagram",
         subtitle: "Tap the button to visit our profile.",
         aria: "Open Instagram profile in a new tab",
@@ -242,6 +266,7 @@
         description: "Daddy J Bar – quick landing page with our Instagram link.",
         chip: "English - EN" },
       ko: {
+        website: "대디제이 홈페이지",
         title: "대디제이 바 – 인스타그램에서 만나보세요",
         subtitle: "프로필로 이동하려면 버튼을 눌러 주세요.",
         aria: "새 탭에서 인스타그램 프로필 열기",
@@ -250,6 +275,7 @@
         description: "대디제이 바 – 인스타그램 링크 랜딩 페이지.",
         chip: "한국어 - KO" },
       es: {
+        website: "Sitio web en inglés",
         title: "Bar Daddy J – Encuéntranos en Instagram",
         subtitle: "Toca el botón para visitar nuestro perfil.",
         aria: "Abrir el perfil de Instagram en una pestaña nueva",
@@ -258,6 +284,7 @@
         description: "Bar Daddy J – página de aterrizaje con nuestro enlace de Instagram.",
         chip: "Español - ES" },
       ru: {
+        website: "Сайт на английском",
         title: "Бар Daddy J – Найдите нас в Instagram",
         subtitle: "Нажмите кнопку, чтобы перейти к нашему профилю.",
         aria: "Открыть профиль в Instagram в новой вкладке",
@@ -266,6 +293,7 @@
         description: "Бар Daddy J – посадочная страница со ссылкой на Instagram.",
         chip: "Русский - RU" },
       fr: {
+        website: "Site en anglais",
         title: "Bar Daddy J – Retrouvez‑nous sur Instagram",
         subtitle: "Appuyez sur le bouton pour visiter notre profil.",
         aria: "Ouvrir le profil Instagram dans un nouvel onglet",
@@ -274,6 +302,7 @@
         description: "Bar Daddy J – page d’atterrissage avec notre lien Instagram.",
         chip: "Français - FR" },
       zh: {
+        website: "官方网站（英文）",
         title: "Daddy J 酒吧 – 在 Instagram 上找到我们",
         subtitle: "点击按钮前往我们的主页。",
         aria: "在新标签页打开 Instagram 个人主页",
@@ -282,6 +311,7 @@
         description: "Daddy J 酒吧 – 包含我们 Instagram 链接的简洁页面。",
         chip: "中文 - ZH" },
       ja: {
+        website: "公式サイト（英語）",
         title: "Daddy J バー — Instagramで見つけよう",
         subtitle: "ボタンを押してプロフィールへ。",
         aria: "新しいタブでInstagramのプロフィールを開く",
@@ -290,6 +320,7 @@
         description: "Daddy J バー — Instagramリンクのランディングページ。",
         chip: "日本語 - JA" },
       ar: {
+        website: "الموقع الرسمي بالإنجليزية",
         title: "بار دادي جي – اعثر علينا على إنستغرام",
         subtitle: "اضغط الزر للانتقال إلى صفحتنا.",
         aria: "افتح ملفنا على إنستغرام في علامة تبويب جديدة",
@@ -311,6 +342,8 @@
       vh.textContent = d.external;
       igLink.setAttribute('aria-label', d.aria);
       desc && desc.setAttribute('content', d.description);
+      document.getElementById('webLabel').textContent = d.website;
+      document.getElementById('webLink').setAttribute('href', lang === 'ko' ? '/bar/' : '/bar/en/');
       langCurrent.textContent = d.chip;
       document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.setLang === lang)));
       try { localStorage.setItem('lang', lang); } catch(_) {}

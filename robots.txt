@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daddyjofficialanam.github.io/sitemap.xml
